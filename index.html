@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NATE'S BIRTHDAY - GET OVER HERE OR YOU'RE DEAD TO HIM</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Creepster&family=Press+Start+2P&display=swap');
+
+  :root {
+    --neon-pink: #ff00ff;
+    --neon-green: #00ff41;
+    --neon-yellow: #ffff00;
+    --neon-red: #ff0000;
+    --neon-cyan: #00ffff;
+    --blood-orange: #ff4500;
+    --void: #000000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Boogaloo', cursive;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>🍺</text></svg>") 16 0, auto;
+  }
+
+  /* THREE.JS CANVAS */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* GLITCH OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 0, 255, 0.03);
+    pointer-events: none;
+    z-index: 9997;
+    animation: glitch-bg 0.1s infinite;
+  }
+
+  @keyframes glitch-bg {
+    0% { opacity: 0.03; transform: translate(0); }
+    10% { opacity: 0.08; transform: translate(-2px, 1px); }
+    20% { opacity: 0.03; transform: translate(0); }
+    85% { opacity: 0.03; transform: translate(0); }
+    90% { opacity: 0.1; transform: translate(3px, -1px); }
+    100% { opacity: 0.03; transform: translate(0); }
+  }
+
+  /* ===== HERO SECTION ===== */
+  #hero {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .marquee-top {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--neon-pink);
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 8px 0;
+    z-index: 9999;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-top span {
+    display: inline-block;
+    animation: marquee 12s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .marquee-bottom {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: var(--neon-green);
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 8px 0;
+    z-index: 9999;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-bottom span {
+    display: inline-block;
+    animation: marquee 8s linear infinite reverse;
+  }
+
+  .hero-title {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(60px, 14vw, 160px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    animation: title-glitch 3s infinite;
+    -webkit-text-stroke: 3px var(--neon-pink);
+    color: transparent;
+    text-shadow:
+      0 0 20px var(--neon-pink),
+      0 0 40px var(--neon-pink),
+      0 0 80px var(--neon-pink),
+      4px 4px 0 var(--neon-red),
+      8px 8px 0 rgba(255,0,255,0.3);
+    filter: drop-shadow(0 0 30px var(--neon-pink));
+    margin-top: 50px;
+  }
+
+  @keyframes title-glitch {
+    0%, 89%, 100% { transform: translate(0); filter: drop-shadow(0 0 30px var(--neon-pink)); }
+    90% { transform: translate(-4px, 2px); filter: drop-shadow(4px 0 0 var(--neon-red)) drop-shadow(-4px 0 0 var(--neon-cyan)); }
+    92% { transform: translate(4px, -2px); filter: drop-shadow(-4px 0 0 var(--neon-red)) drop-shadow(4px 0 0 var(--neon-cyan)); }
+    94% { transform: translate(0); filter: drop-shadow(0 0 30px var(--neon-pink)); }
+    96% { transform: translate(3px, 1px); filter: drop-shadow(4px 0 0 var(--neon-red)); }
+    98% { transform: translate(0); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 3vw, 28px);
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px var(--neon-yellow), 2px 2px 0 #ff8800;
+    margin: 20px 0;
+    animation: blink 0.8s step-end infinite;
+    letter-spacing: 2px;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .hero-date-box {
+    border: 4px solid var(--neon-green);
+    padding: 20px 40px;
+    margin: 20px auto;
+    display: inline-block;
+    background: rgba(0, 255, 65, 0.05);
+    box-shadow: 0 0 30px var(--neon-green), inset 0 0 30px rgba(0,255,65,0.05);
+    animation: box-pulse 2s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-date-box::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(45deg, transparent 40%, rgba(0,255,65,0.1) 50%, transparent 60%);
+    animation: shine 3s linear infinite;
+  }
+
+  @keyframes shine {
+    to { transform: translate(50%, 50%); }
+  }
+
+  @keyframes box-pulse {
+    0%, 100% { box-shadow: 0 0 30px var(--neon-green), inset 0 0 30px rgba(0,255,65,0.05); }
+    50% { box-shadow: 0 0 60px var(--neon-green), 0 0 100px var(--neon-green), inset 0 0 60px rgba(0,255,65,0.1); }
+  }
+
+  .date-text {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(24px, 5vw, 56px);
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+  }
+
+  .hero-desc {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(18px, 3.5vw, 36px);
+    color: #fff;
+    max-width: 700px;
+    margin: 20px auto;
+    text-shadow: 2px 2px 0 #000, 0 0 20px rgba(255,255,255,0.3);
+    line-height: 1.4;
+  }
+
+  .visitor-counter {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 8px 16px;
+    display: inline-block;
+    margin: 10px;
+    background: rgba(0,255,255,0.05);
+    box-shadow: 0 0 10px var(--neon-cyan);
+  }
+
+  /* ===== GIF GALLERY STRIP ===== */
+  .gif-strip {
+    position: relative;
+    z-index: 10;
+    background: #000;
+    border-top: 4px solid var(--neon-pink);
+    border-bottom: 4px solid var(--neon-pink);
+    padding: 10px 0;
+    overflow: hidden;
+    display: flex;
+    gap: 10px;
+  }
+
+  .gif-track {
+    display: flex;
+    gap: 10px;
+    animation: gif-scroll 20s linear infinite;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @keyframes gif-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .gif-strip iframe,
+  .gif-strip img {
+    height: 120px;
+    width: auto;
+    min-width: 120px;
+    object-fit: cover;
+    border: 2px solid var(--neon-yellow);
+    flex-shrink: 0;
+    display: block;
+    image-rendering: pixelated;
+  }
+
+  /* ===== WHAT TO EXPECT SECTION ===== */
+  #chaos {
+    position: relative;
+    z-index: 10;
+    padding: 60px 20px;
+    background: radial-gradient(ellipse at center, rgba(255,0,255,0.1) 0%, rgba(0,0,0,0.95) 70%);
+  }
+
+  .section-title {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(40px, 8vw, 100px);
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    -webkit-text-stroke: 2px var(--blood-orange);
+    color: transparent;
+    text-shadow:
+      0 0 20px var(--blood-orange),
+      0 0 40px var(--blood-orange),
+      3px 3px 0 rgba(255,69,0,0.5);
+    filter: drop-shadow(0 0 20px var(--blood-orange));
+  }
+
+  .chaos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .chaos-card {
+    border: 3px solid;
+    padding: 25px;
+    background: rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+
+  .chaos-card:hover {
+    transform: rotate(1deg) scale(1.03);
+  }
+
+  .chaos-card:nth-child(1) { border-color: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); }
+  .chaos-card:nth-child(2) { border-color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green); transform: rotate(-1deg); }
+  .chaos-card:nth-child(3) { border-color: var(--neon-yellow); box-shadow: 0 0 20px var(--neon-yellow); transform: rotate(2deg); }
+  .chaos-card:nth-child(4) { border-color: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); transform: rotate(-0.5deg); }
+  .chaos-card:nth-child(5) { border-color: var(--blood-orange); box-shadow: 0 0 20px var(--blood-orange); transform: rotate(1.5deg); }
+  .chaos-card:nth-child(6) { border-color: var(--neon-red); box-shadow: 0 0 20px var(--neon-red); transform: rotate(-2deg); }
+
+  .card-emoji {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 10px;
+    animation: spin-emoji 4s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin-emoji {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    75% { transform: rotate(20deg); }
+    80% { transform: rotate(-20deg); }
+    85% { transform: rotate(10deg); }
+    90% { transform: rotate(0deg); }
+  }
+
+  .card-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 8px var(--neon-yellow);
+    line-height: 1.6;
+  }
+
+  .card-desc {
+    font-family: 'Boogaloo', cursive;
+    font-size: 18px;
+    color: #ccc;
+    line-height: 1.5;
+  }
+
+  /* ===== CODING LIVE SECTION ===== */
+  #live-coding {
+    position: relative;
+    z-index: 10;
+    padding: 60px 20px;
+    background: #000;
+    border-top: 4px solid var(--neon-green);
+  }
+
+  .terminal {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #0a0a0a;
+    border: 2px solid var(--neon-green);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,255,65,0.3);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+  }
+
+  .terminal-header {
+    background: #1a1a1a;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #333;
+  }
+
+  .terminal-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .terminal-dot.red { background: #ff5f57; }
+  .terminal-dot.yellow { background: #febc2e; }
+  .terminal-dot.green { background: #28c840; }
+
+  .terminal-title {
+    color: #666;
+    font-size: 10px;
+    margin-left: 10px;
+  }
+
+  .terminal-body {
+    padding: 20px;
+    min-height: 300px;
+    line-height: 2;
+  }
+
+  .terminal-line {
+    display: block;
+    color: var(--neon-green);
+    opacity: 0;
+    animation: type-in 0.1s forwards;
+  }
+
+  .terminal-line.comment { color: #666; }
+  .terminal-line.error { color: var(--neon-red); }
+  .terminal-line.warning { color: var(--neon-yellow); }
+  .terminal-line.success { color: #00ff41; font-weight: bold; }
+  .terminal-line.pink { color: var(--neon-pink); }
+
+  @keyframes type-in {
+    to { opacity: 1; }
+  }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 10px;
+    height: 16px;
+    background: var(--neon-green);
+    animation: blink 0.7s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  /* ===== RSVP SECTION ===== */
+  #rsvp {
+    position: relative;
+    z-index: 10;
+    padding: 80px 20px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(255,0,0,0.15) 0%, rgba(0,0,0,0.95) 70%);
+  }
+
+  .rsvp-title {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(50px, 10vw, 120px);
+    -webkit-text-stroke: 2px var(--neon-red);
+    color: transparent;
+    text-shadow: 0 0 30px var(--neon-red), 0 0 60px var(--neon-red);
+    animation: shake 0.5s ease-in-out infinite;
+    margin-bottom: 30px;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translate(0); }
+    25% { transform: translate(-2px, 1px); }
+    50% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, 2px); }
+  }
+
+  .rsvp-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0;
+  }
+
+  .rsvp-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(12px, 2vw, 16px);
+    padding: 20px 40px;
+    border: 3px solid;
+    background: transparent;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rsvp-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    transition: width 0.4s, height 0.4s;
+  }
+
+  .rsvp-btn:hover::before { width: 400px; height: 400px; }
+
+  .rsvp-btn.yes {
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green);
+    animation: yes-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes yes-pulse {
+    0%, 100% { box-shadow: 0 0 20px var(--neon-green); }
+    50% { box-shadow: 0 0 50px var(--neon-green), 0 0 80px var(--neon-green); }
+  }
+
+  .rsvp-btn.yes:hover { background: var(--neon-green); color: #000; }
+
+  .rsvp-btn.no {
+    color: var(--neon-red);
+    border-color: var(--neon-red);
+    box-shadow: 0 0 10px var(--neon-red);
+  }
+
+  .rsvp-btn.no:hover { background: var(--neon-red); color: #000; }
+
+  /* ===== POPUP RAGE ===== */
+  #rage-popup {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99999;
+    background: #000;
+    border: 4px solid var(--neon-red);
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 60px var(--neon-red);
+    max-width: 400px;
+    width: 90%;
+    animation: rage-shake 0.1s linear infinite;
+  }
+
+  @keyframes rage-shake {
+    0% { transform: translate(-50%, -50%); }
+    25% { transform: translate(calc(-50% - 3px), calc(-50% + 2px)); }
+    50% { transform: translate(calc(-50% + 3px), calc(-50% - 2px)); }
+    75% { transform: translate(calc(-50% - 2px), calc(-50% - 3px)); }
+    100% { transform: translate(-50%, -50%); }
+  }
+
+  #rage-popup .popup-title {
+    font-family: 'Creepster', cursive;
+    font-size: 48px;
+    color: var(--neon-red);
+    text-shadow: 0 0 20px var(--neon-red);
+  }
+
+  #rage-popup .popup-text {
+    font-family: 'Boogaloo', cursive;
+    font-size: 20px;
+    color: #fff;
+    margin: 15px 0;
+    line-height: 1.4;
+  }
+
+  #rage-popup .popup-close {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 10px 20px;
+    background: var(--neon-pink);
+    border: none;
+    color: #000;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 99998;
+  }
+
+  /* ===== FOOTER ===== */
+  #footer {
+    position: relative;
+    z-index: 10;
+    padding: 40px 20px 60px;
+    text-align: center;
+    background: #000;
+    border-top: 4px solid var(--neon-pink);
+  }
+
+  .footer-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #555;
+    line-height: 2;
+  }
+
+  .footer-text a { color: var(--neon-pink); text-decoration: none; }
+
+  .neon-divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), var(--neon-green), transparent);
+    margin: 30px 0;
+    animation: divider-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes divider-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== FLOATING ELEMENTS ===== */
+  .floating-gif {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9990;
+    animation: float-around linear infinite;
+    font-size: 40px;
+  }
+
+  @keyframes float-around {
+    0% { transform: translate(0, 100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--dx), -120px) rotate(var(--rot)); opacity: 0.5; }
+  }
+
+  /* ===== RAINBOW TEXT ===== */
+  .rainbow {
+    background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #ff00ff, #ff0000);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-shift 2s linear infinite;
+  }
+
+  @keyframes rainbow-shift {
+    to { background-position: 200%; }
+  }
+
+  /* ===== DEEP FRIED SECTION ===== */
+  .deep-fried {
+    filter: contrast(1.5) saturate(2) brightness(1.1);
+    position: relative;
+  }
+
+  /* ===== STICKER THINGS ===== */
+  .sticker {
+    display: inline-block;
+    background: var(--neon-yellow);
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 6px 12px;
+    transform: rotate(-3deg);
+    margin: 4px;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .sticker.red { background: var(--neon-red); color: #fff; transform: rotate(2deg); }
+  .sticker.pink { background: var(--neon-pink); color: #000; transform: rotate(-1deg); }
+  .sticker.green { background: var(--neon-green); color: #000; transform: rotate(3deg); }
+
+  /* Flashing warning band */
+  .warning-band {
+    background: repeating-linear-gradient(
+      45deg,
+      var(--neon-yellow),
+      var(--neon-yellow) 20px,
+      #000 20px,
+      #000 40px
+    );
+    padding: 12px;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: #000;
+    animation: warning-flash 0.4s step-end infinite;
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes warning-flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .big-warning { font-size: 14px; color: #000; font-weight: bold; background: #000; color: var(--neon-yellow); padding: 3px 8px; }
+
+  /* Scroll indicator */
+  .scroll-arrow {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+    animation: bounce 1s ease-in-out infinite;
+    z-index: 20;
+    cursor: pointer;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  .centered { text-align: center; }
+  .mt-20 { margin-top: 20px; }
+  .mb-20 { margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<!-- FIXED MARQUEES -->
+<div class="marquee-top">
+  <span>🍺 NATE'S BIRTHDAY PARTY 🍺 &nbsp;&nbsp;&nbsp; YOU'VE BEEN SUMMONED &nbsp;&nbsp;&nbsp; 🎂 GET OVER HERE OR CATCH THESE HANDS 🎂 &nbsp;&nbsp;&nbsp; DRINKS ARE COLD &nbsp;&nbsp;&nbsp; VIBES ARE HOT &nbsp;&nbsp;&nbsp; EXCUSES ARE NOT ACCEPTED &nbsp;&nbsp;&nbsp; 🚨 THIS IS NOT A DRILL 🚨 &nbsp;&nbsp;&nbsp; 🍺 NATE'S BIRTHDAY PARTY 🍺 &nbsp;&nbsp;&nbsp; YOU'VE BEEN SUMMONED &nbsp;&nbsp;&nbsp; 🎂 GET OVER HERE OR CATCH THESE HANDS 🎂 &nbsp;&nbsp;&nbsp; DRINKS ARE COLD &nbsp;&nbsp;&nbsp; VIBES ARE HOT &nbsp;&nbsp;&nbsp; EXCUSES ARE NOT ACCEPTED &nbsp;&nbsp;&nbsp; 🚨 THIS IS NOT A DRILL 🚨</span>
+</div>
+<div class="marquee-bottom">
+  <span>⚡ CODED LIVE IN 15 MINUTES BY AN AI ⚡ &nbsp;&nbsp;&nbsp; YES THIS IS REAL &nbsp;&nbsp;&nbsp; NO IT'S NOT CRINGE &nbsp;&nbsp;&nbsp; WELL MAYBE A LITTLE &nbsp;&nbsp;&nbsp; 🤖 CLAUDE MADE THIS WHILE NATE WATCHED &nbsp;&nbsp;&nbsp; ⚡ CODED LIVE IN 15 MINUTES BY AN AI ⚡ &nbsp;&nbsp;&nbsp; YES THIS IS REAL &nbsp;&nbsp;&nbsp; NO IT'S NOT CRINGE &nbsp;&nbsp;&nbsp; WELL MAYBE A LITTLE &nbsp;&nbsp;&nbsp; 🤖 CLAUDE MADE THIS WHILE NATE WATCHED</span>
+</div>
+
+<!-- THREE.JS CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="deep-fried">
+  <div style="margin-top:30px"></div>
+  <h1 class="hero-title">NATE'S<br>BIRTHDAY</h1>
+  <div class="hero-subtitle">⚠️ YOU ARE LEGALLY OBLIGATED TO ATTEND ⚠️</div>
+
+  <div class="hero-date-box">
+    <div class="date-text">🍺 COME GET DRUNK WITH ME 🍺</div>
+    <div class="date-text" style="font-size: clamp(16px, 3vw, 28px); margin-top: 10px; color: #fff;">Play Cards. Drink Beer. Don't Be Lame.</div>
+  </div>
+
+  <p class="hero-desc">
+    My friends won't come over.<br>
+    <span class="rainbow">So I asked an AI to build a website to guilt-trip you.</span><br>
+    <strong style="color: var(--neon-pink);">This is that website.</strong>
+  </p>
+
+  <div>
+    <span class="sticker">🎉 FREE DRINKS</span>
+    <span class="sticker red">⚠️ VERY MESSY</span>
+    <span class="sticker pink">🃏 CARDS AGAINST HUMANITY</span>
+    <span class="sticker green">🤮 QUESTIONABLE DECISIONS</span>
+  </div>
+
+  <div class="visitor-counter">
+    👁️ YOU ARE VISITOR #<span id="visitor-count">69,420</span>
+  </div>
+
+  <div class="scroll-arrow" onclick="document.getElementById('chaos').scrollIntoView({behavior:'smooth'})">⬇️</div>
+</section>
+
+<!-- ===== WARNING BAND ===== -->
+<div class="warning-band">
+  <span class="big-warning">⚠️ WARNING: THE FOLLOWING CONTENT MAY CAUSE: FUN, REGRET, HANGOVER, AND/OR FRIENDSHIP ⚠️</span>
+</div>
+
+<!-- ===== GIF STRIP ===== -->
+<div class="gif-strip">
+  <div class="gif-track" id="gif-track-1">
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="party" loading="lazy">
+    <img src="https://media.giphy.com/media/3o7TKqnN349PBUtGFO/giphy.gif" alt="beer" loading="lazy">
+    <img src="https://media.giphy.com/media/26u4cqiYI30juCOGY/giphy.gif" alt="dance" loading="lazy">
+    <img src="https://media.giphy.com/media/l3q2wJsC23ikJg9xe/giphy.gif" alt="fire" loading="lazy">
+    <img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif" alt="birthday" loading="lazy">
+    <img src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" alt="excited" loading="lazy">
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="party" loading="lazy">
+    <img src="https://media.giphy.com/media/3o7TKqnN349PBUtGFO/giphy.gif" alt="beer" loading="lazy">
+    <img src="https://media.giphy.com/media/26u4cqiYI30juCOGY/giphy.gif" alt="dance" loading="lazy">
+    <img src="https://media.giphy.com/media/l3q2wJsC23ikJg9xe/giphy.gif" alt="fire" loading="lazy">
+    <img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif" alt="birthday" loading="lazy">
+    <img src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" alt="excited" loading="lazy">
+  </div>
+</div>
+
+<!-- ===== CHAOS SECTION ===== -->
+<section id="chaos">
+  <h2 class="section-title">WHAT HAPPENS</h2>
+  <div class="chaos-grid">
+    <div class="chaos-card">
+      <span class="card-emoji">🍺</span>
+      <div class="card-title">UNLIMITED<br>BEERS</div>
+      <div class="card-desc">Actually maybe not unlimited. But there's definitely beer. Probably. Bring some just in case.</div>
+    </div>
+    <div class="chaos-card">
+      <span class="card-emoji">🃏</span>
+      <div class="card-title">CARDS AGAINST<br>HUMANITY</div>
+      <div class="card-desc">The perfect game for people with no moral compass. Which is all of you. That's why you're invited.</div>
+    </div>
+    <div class="chaos-card">
+      <span class="card-emoji">🤖</span>
+      <div class="card-title">LIVE AI<br>CODING</div>
+      <div class="card-desc">Yes. I asked an AI to build this invite page IN REAL TIME. You're literally looking at it right now.</div>
+    </div>
+    <div class="chaos-card">
+      <span class="card-emoji">🎂</span>
+      <div class="card-title">CAKE MAYBE<br>IDK</div>
+      <div class="card-desc">There might be cake. There might not be. Life is uncertain. Come find out or wonder forever.</div>
+    </div>
+    <div class="chaos-card">
+      <span class="card-emoji">🤮</span>
+      <div class="card-title">DEEPLY<br>BAD VIBES</div>
+      <div class="card-desc">The vibes will be immaculate until they aren't. Usually around 11pm. You've been warned.</div>
+    </div>
+    <div class="chaos-card">
+      <span class="card-emoji">💀</span>
+      <div class="card-title">IF YOU<br>DON'T COME</div>
+      <div class="card-desc">Nate will be sad. Like actually sad. Do you want that? Do you want sad Nate? Didn't think so.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE CODING SECTION ===== -->
+<section id="live-coding">
+  <h2 class="section-title" style="-webkit-text-stroke-color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green);">THIS WAS<br>CODED LIVE</h2>
+  <p style="text-align:center; font-family:'Boogaloo', cursive; font-size:22px; color:#aaa; margin-bottom:30px;">
+    Nate typed one message. An AI wrote this entire website.<br>
+    <span style="color: var(--neon-yellow);">This is the future and it's kind of terrifying and cool.</span>
+  </p>
+  <div class="terminal">
+    <div class="terminal-header">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+      <span class="terminal-title">nate@party:~/birthday-site$</span>
+    </div>
+    <div class="terminal-body" id="terminal-output">
+      <!-- Lines injected by JS -->
+    </div>
+  </div>
+  <p style="text-align:center; font-family:'Press Start 2P', monospace; font-size:10px; color:#555; margin-top:20px; line-height:2;">
+    Built with Claude Sonnet • Three.js • Pure Chaos Energy • 0 skill required from Nate
+  </p>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section id="rsvp">
+  <h2 class="rsvp-title">RSVP NOW</h2>
+  <p style="font-family:'Boogaloo',cursive; font-size:24px; color:#aaa; margin-bottom:20px;">
+    It's simple. Two choices. Choose wisely.
+  </p>
+  <div class="rsvp-options">
+    <button class="rsvp-btn yes" onclick="handleYes()">✅ HELL YES I'M COMING</button>
+    <button class="rsvp-btn no" onclick="handleNo()">❌ I'm a coward</button>
+  </div>
+  <div id="rsvp-response" style="display:none; margin-top:30px;">
+    <p style="font-family:'Creepster',cursive; font-size:60px; color:var(--neon-green); text-shadow: 0 0 30px var(--neon-green); animation: title-glitch 3s infinite;">LET'S GOOOOO!! 🍺🍺🍺</p>
+    <p style="font-family:'Boogaloo',cursive; font-size:24px; color:#fff;">Text Nate. He's literally waiting by his phone right now. It's pathetic actually.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="neon-divider"></div>
+  <div class="footer-text">
+    <p>🤖 THIS WEBSITE WAS BUILT BY CLAUDE AI IN ~15 MINUTES</p>
+    <p>WHILE NATE SAT THERE AND WATCHED LIKE A KING</p>
+    <p style="margin-top:10px; color:#333;">© NATE'S BIRTHDAY ${new Date().getFullYear()} • ALL RIGHTS RESERVED • JK STEAL EVERYTHING</p>
+  </div>
+</footer>
+
+<!-- RAGE POPUP -->
+<div class="overlay" id="overlay" onclick="closeRage()"></div>
+<div id="rage-popup">
+  <div class="popup-title">😤 COWARD DETECTED</div>
+  <div class="popup-text">
+    You chose not to come?<br>
+    Nate just saw that.<br>
+    <strong style="color:var(--neon-red);">He's crying.</strong><br>
+    Are you HAPPY with yourself?<br>
+    <span style="font-size:40px;">😭😭😭</span>
+  </div>
+  <p style="font-family:'Boogaloo',cursive; font-size:16px; color:#888; margin-bottom:10px;">Just kidding. But seriously come.</p>
+  <button class="popup-close" onclick="closeRage()">OK FINE I'LL RECONSIDER</button>
+</div>
+
+<!-- ===== THREE.JS ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+// =============================================
+// THREE.JS BACKGROUND
+// =============================================
+const canvas = document.getElementById('bg-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 30;
+
+// PARTICLE FIELD
+const particleCount = 300;
+const positions = new Float32Array(particleCount * 3);
+const colors = new Float32Array(particleCount * 3);
+const paletteCols = [
+  [1, 0, 1],    // pink
+  [0, 1, 0.25], // green
+  [1, 1, 0],    // yellow
+  [0, 1, 1],    // cyan
+  [1, 0.27, 0], // orange
+];
+
+for (let i = 0; i < particleCount; i++) {
+  positions[i * 3]     = (Math.random() - 0.5) * 80;
+  positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
+  positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
+  const c = paletteCols[Math.floor(Math.random() * paletteCols.length)];
+  colors[i * 3]     = c[0];
+  colors[i * 3 + 1] = c[1];
+  colors[i * 3 + 2] = c[2];
+}
+
+const particleGeo = new THREE.BufferGeometry();
+particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+const particleMat = new THREE.PointsMaterial({ size: 0.4, vertexColors: true, transparent: true, opacity: 0.8 });
+const particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+// FLOATING GEOMETRIES
+const objects = [];
+const geoShapes = [
+  new THREE.IcosahedronGeometry(1.5, 0),
+  new THREE.OctahedronGeometry(1.8, 0),
+  new THREE.TorusGeometry(1.2, 0.4, 8, 12),
+  new THREE.TetrahedronGeometry(1.6, 0),
+  new THREE.BoxGeometry(2, 2, 2),
+];
+
+for (let i = 0; i < 18; i++) {
+  const geo = geoShapes[i % geoShapes.length];
+  const c = paletteCols[i % paletteCols.length];
+  const mat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(c[0], c[1], c[2]),
+    wireframe: true,
+    transparent: true,
+    opacity: 0.4,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(
+    (Math.random() - 0.5) * 50,
+    (Math.random() - 0.5) * 50,
+    (Math.random() - 0.5) * 20 - 10
+  );
+  mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+  mesh.userData.rotSpeed = {
+    x: (Math.random() - 0.5) * 0.03,
+    y: (Math.random() - 0.5) * 0.04,
+    z: (Math.random() - 0.5) * 0.02,
+  };
+  mesh.userData.floatSpeed = Math.random() * 0.005 + 0.002;
+  mesh.userData.floatOffset = Math.random() * Math.PI * 2;
+  scene.add(mesh);
+  objects.push(mesh);
+}
+
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+
+  particles.rotation.y += 0.0005;
+  particles.rotation.x += 0.0002;
+
+  objects.forEach((obj, i) => {
+    obj.rotation.x += obj.userData.rotSpeed.x;
+    obj.rotation.y += obj.userData.rotSpeed.y;
+    obj.rotation.z += obj.userData.rotSpeed.z;
+    obj.position.y += Math.sin(time * obj.userData.floatSpeed * 5 + obj.userData.floatOffset) * 0.02;
+  });
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Mouse parallax on camera
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 4;
+  const y = (e.clientY / window.innerHeight - 0.5) * -4;
+  camera.position.x += (x - camera.position.x) * 0.05;
+  camera.position.y += (y - camera.position.y) * 0.05;
+});
+
+// =============================================
+// TERMINAL ANIMATION
+// =============================================
+const lines = [
+  { text: '$ claude "make a birthday site for nate, meme-y, raunchy, 3D"', cls: '' },
+  { text: '> Starting code generation...', cls: 'comment' },
+  { text: '> Loading: three.js • neon colors • impact font • chaos...', cls: 'comment' },
+  { text: '', cls: '' },
+  { text: '  Creating index.html...', cls: '' },
+  { text: '  Writing Three.js particle system... ✓', cls: 'success' },
+  { text: '  Adding 18 spinning wireframe geometries... ✓', cls: 'success' },
+  { text: '  Embedding dank GIF strip... ✓', cls: 'success' },
+  { text: '  WARN: vibes may be too powerful', cls: 'warning' },
+  { text: '  Adding neon glow effects... ✓', cls: 'success' },
+  { text: '  Writing passive-aggressive RSVP logic... ✓', cls: 'success' },
+  { text: '  Injecting guilt-trip popup... ✓', cls: 'success' },
+  { text: '', cls: '' },
+  { text: '> Deploying to GitHub Pages...', cls: '' },
+  { text: '  ERROR: Nate needs to set up GitHub first lol', cls: 'error' },
+  { text: '  Running: dev server on localhost:8080', cls: '' },
+  { text: '', cls: '' },
+  { text: '✓ BUILD COMPLETE IN 0:14:32', cls: 'success' },
+  { text: '✓ Site is live. Nate is watching it render.', cls: 'success' },
+  { text: '✓ Friends have no excuse now.', cls: 'pink' },
+  { text: '', cls: '' },
+  { text: '$ _', cls: '' },
+];
+
+const output = document.getElementById('terminal-output');
+let lineIdx = 0;
+
+function addLine() {
+  if (lineIdx >= lines.length) return;
+  const l = lines[lineIdx++];
+  const span = document.createElement('span');
+  span.className = `terminal-line ${l.cls}`;
+  span.textContent = l.text || ' ';
+  span.style.animationDelay = '0s';
+  output.appendChild(span);
+  output.scrollTop = output.scrollHeight;
+  const delay = l.text.length < 5 ? 200 : Math.random() * 300 + 80;
+  setTimeout(addLine, delay);
+}
+
+// Start terminal after 2 seconds
+setTimeout(addLine, 2000);
+
+// =============================================
+// VISITOR COUNTER ANIMATION
+// =============================================
+let count = 69420;
+setInterval(() => {
+  count += Math.floor(Math.random() * 3);
+  document.getElementById('visitor-count').textContent = count.toLocaleString();
+}, 2000);
+
+// =============================================
+// RSVP HANDLERS
+// =============================================
+function handleYes() {
+  document.getElementById('rsvp-response').style.display = 'block';
+  document.getElementById('rsvp-response').scrollIntoView({ behavior: 'smooth' });
+  for (let i = 0; i < 20; i++) spawnFloater();
+}
+
+function handleNo() {
+  document.getElementById('overlay').style.display = 'block';
+  document.getElementById('rage-popup').style.display = 'block';
+}
+
+function closeRage() {
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('rage-popup').style.display = 'none';
+}
+
+// =============================================
+// FLOATING EMOJI SPAWNER
+// =============================================
+const emojis = ['🍺','🎉','🎂','🤮','💀','🃏','🎊','🥴','🔥','⚡','🤘'];
+function spawnFloater() {
+  const el = document.createElement('div');
+  el.className = 'floating-gif';
+  el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  const dx = (Math.random() - 0.5) * 200;
+  const rot = (Math.random() - 0.5) * 720;
+  const dur = Math.random() * 3 + 2;
+  el.style.setProperty('--dx', dx + 'px');
+  el.style.setProperty('--rot', rot + 'deg');
+  el.style.animation = `float-around ${dur}s linear forwards`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000);
+}
+
+// Spawn floaters periodically
+setInterval(() => spawnFloater(), 1500);
+
+// Random glitch flashes
+setInterval(() => {
+  const el = document.createElement('div');
+  el.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: ${['rgba(255,0,255,0.06)','rgba(0,255,65,0.06)','rgba(255,255,0,0.04)'][Math.floor(Math.random()*3)]};
+    pointer-events: none; z-index: 9996;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 80);
+}, 3000 + Math.random() * 5000);
+</script>
+</body>
+</html>
